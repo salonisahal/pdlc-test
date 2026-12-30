@@ -1,0 +1,17 @@
+{
+  "name": "railway-booking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "sbom": "npm sbom --sbom-format cyclonedx --omit=dev > sbom.cdx.json",
+    "licences": "node scripts/check-licences.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

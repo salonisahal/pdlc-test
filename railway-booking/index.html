@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railbook: book train seats</title>
+  <meta name="description" content="Search trains between stations, pick your seats and manage your booking with a PNR.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#search">Railbook</a>
+      <ul class="nav-links">
+        <li><a href="#search" data-nav="search">Book</a></li>
+        <li><a href="#manage" data-nav="manage">Manage booking</a></li>
+      </ul>
+    </nav>
+
+    <section class="search-stage" id="search-stage" aria-labelledby="search-title">
+      <h1 id="search-title">Where are you travelling?</h1>
+      <form id="search-form" class="search-form" novalidate>
+        <label class="field">
+          <span>From</span>
+          <select id="from" name="from" required></select>
+        </label>
+        <button type="button" class="swap" id="swap" aria-label="Swap from and to stations">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <label class="field">
+          <span>To</span>
+          <select id="to" name="to" required></select>
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input id="date" name="date" type="date" required>
+        </label>
+        <button class="btn-primary" type="submit">Find trains</button>
+      </form>
+    </section>
+  </header>
+
+  <main id="main">
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <section id="view-search" class="view" aria-labelledby="results-title">
+      <div class="wrap">
+        <h2 id="results-title">Trains</h2>
+        <p id="results-summary" class="muted">Pick your stations and a date to see trains and seats left.</p>
+        <ol id="results" class="timetable"></ol>
+      </div>
+    </section>
+
+    <section id="view-book" class="view" aria-labelledby="book-title" hidden>
+      <div class="wrap">
+        <a href="#search" class="back">Back to trains</a>
+        <h2 id="book-title">Choose seats and add passengers</h2>
+        <div id="trip-card" class="trip-strip"></div>
+
+        <form id="book-form" class="book-layout" novalidate>
+          <div class="seat-panel">
+            <h3>Seats</h3>
+            <p class="muted" id="seat-help">Tap one seat per passenger, or leave them all clear and we will pick the lowest free seats for you.</p>
+            <div id="seat-map" class="seat-map" role="group" aria-label="Seat map"></div>
+            <p class="legend muted"><span class="key key-free"></span>Free <span class="key key-mine"></span>Yours <span class="key key-taken"></span>Taken</p>
+          </div>
+
+          <div class="details-panel">
+            <h3>Passengers</h3>
+            <div id="passengers"></div>
+            <button type="button" class="link-action" id="add-passenger">Add another passenger</button>
+
+            <h3>Contact</h3>
+            <p class="muted">We use these only for this booking. They are shown masked when you manage it.</p>
+            <label class="field">
+              <span>Email</span>
+              <input id="contact-email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label class="field">
+              <span>Phone (optional)</span>
+              <input id="contact-phone" type="tel" autocomplete="tel" maxlength="20" inputmode="tel">
+            </label>
+
+            <div class="total-row">
+              <span>Total fare</span>
+              <strong id="total">₹0</strong>
+            </div>
+            <p class="muted">No payment is taken. This is a demonstration booking service.</p>
+            <button class="btn-primary wide" type="submit" id="confirm">Confirm booking</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-done" class="view" aria-labelledby="done-title" hidden>
+      <div class="wrap narrow">
+        <h2 id="done-title">Your seats are booked</h2>
+        <div class="ticket">
+          <div class="ticket-main">
+            <p class="muted">PNR</p>
+            <p class="pnr" id="done-pnr"></p>
+            <p id="done-trip"></p>
+            <p id="done-seats"></p>
+          </div>
+          <div class="ticket-stub">
+            <p class="muted">Manage code</p>
+            <p class="token" id="done-token"></p>
+            <button type="button" class="link-action" id="copy-token">Copy manage code</button>
+          </div>
+        </div>
+        <p class="warning">Save the PNR and manage code now. The manage code is shown only once and we cannot show it again. You need both to view or cancel this booking.</p>
+        <a class="btn-primary" href="#manage" id="done-manage">Manage this booking</a>
+      </div>
+    </section>
+
+    <section id="view-manage" class="view" aria-labelledby="manage-title" hidden>
+      <div class="wrap narrow">
+        <h2 id="manage-title">Manage your booking</h2>
+        <form id="manage-form" class="manage-form" novalidate>
+          <label class="field">
+            <span>PNR</span>
+            <input id="m-pnr" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          </label>
+          <label class="field">
+            <span>Manage code</span>
+            <input id="m-token" maxlength="43" autocomplete="off" spellcheck="false" required>
+          </label>
+          <button class="btn-primary" type="submit">Find booking</button>
+        </form>
+        <div id="manage-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Railbook</strong> books seats on the trains listed here. Times are India Standard Time and fares are in rupees.</p>
+      <p class="muted">Bookings and passenger details are deleted after the retention period. Your contact details are never shown in full after booking.</p>
+    </div>
+  </footer>
+</body>
+</html>
