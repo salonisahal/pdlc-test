@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Peoplebase · Employee management</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <a class="wordmark" href="#/employees">Peoplebase</a>
+      <nav class="nav" id="nav" aria-label="Main" hidden>
+        <a href="#/employees" data-route="employees">Employees</a>
+        <a href="#/departments" data-route="departments">Departments</a>
+        <a href="#/reports" data-route="reports">Headcount</a>
+        <a href="#/users" data-route="users" data-admin hidden>Users</a>
+        <a href="#/audit" data-route="audit" data-admin hidden>Audit log</a>
+      </nav>
+      <div class="who" id="who" hidden>
+        <span id="who-email"></span>
+        <button type="button" class="link-button" id="logout">Sign out</button>
+      </div>
+    </header>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <main id="main" tabindex="-1">
+      <p class="muted">Loading…</p>
+    </main>
+    <noscript><p class="page">This app needs JavaScript.</p></noscript>
+  </body>
+</html>
